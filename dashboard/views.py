@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, permission_required
+from django.http import JsonResponse
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.urls import reverse_lazy
@@ -42,18 +43,18 @@ def criar_livro(request):
         if form.is_valid():
             form.save()
             messages.success(request, "Livro criado com sucesso!")
-            return redirect("dashboard:livros")
+            return JsonResponse({"mensagem": "Livro criado com sucesso!"}, status=201)
         else:
             messages.error(request, "Falha ao criar livro!")
     else:
         form = LivroForm()
-    return render(request, "dashboard/criar_livro.html", {"form": form})
+    return render(request, "dashboard/partials/_form_livro.html", {"form": form})
 
 @login_required
 @permission_required("biblioteca.view_livro", raise_exception=True)
 def ler_livro(request, id):
     livro = get_object_or_404(Livro, id=id)
-    return render(request, "dashboard/detalhar_livro.html", {"livro": livro})
+    return render(request, "dashboard/partials/_detalhar_livro.html", {"livro": livro})
 
 @login_required
 @permission_required("biblioteca.change_livro", raise_exception=True)
@@ -64,13 +65,15 @@ def editar_livro(request, id):
         if form.is_valid():
             form.save()
             messages.success(request, "Livro atualizado!")
-            return redirect("dashboard:livros")
+            return JsonResponse({"mensagem": "Livro atualizado com sucesso!"}, status=200)
         else:
             messages.error(request, "Falha ao criar livro!")
     else:
         form = LivroForm(instance=livro)
-    return render(request, "dashboard/editar_livro.html", {"form": form})
+    return render(request, "dashboard/partials/_form_livro.html", {"form": form})
 
+@login_required
+@permission_required("biblioteca.delete_livro", raise_exception=True)
 def remover_livro(request, id):
     livro = get_object_or_404(Livro, id=id)
     if request.method == "POST":
@@ -78,7 +81,7 @@ def remover_livro(request, id):
         messages.success(request, "Livro removido com sucesso!")
         return redirect("dashboard:livros")
     else:
-        return render(request, "dashboard/remover_livro.html")
+        return render(request, "dashboard/partials/_remover_livro.html")
 
 def listar_usuarios(request):
     ordenar = request.GET.get("ordenar")

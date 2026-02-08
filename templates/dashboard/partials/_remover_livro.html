@@ -1,5 +1,5 @@
-<form method="post">
+<form method="post" class="form-remover">
   {% csrf_token %}
-  <button type="submit" class="btn btn-danger">Remover</button>
   <a href="{% url 'dashboard:livros' %}" class="btn btn-secondary" role="button">Cancelar</a>
+  <button type="submit" class="btn btn-danger btn-confirmar">Remover</button>
 </form>

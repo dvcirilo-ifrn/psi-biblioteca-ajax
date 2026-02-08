@@ -33,9 +33,9 @@
         {{ livro.favoritos.count }} 
       </td>  
       <td class="text-nowrap">
-        <a href="{% url 'dashboard:ler-livro' livro.id %}" class="btn btn-primary"><i class="bi bi-eye-fill"></i></a>
-        <a href="{% url 'dashboard:editar-livro' livro.id %}" class="btn btn-secondary"><i class="bi bi-pencil-fill"></i></a>
-        <a href="{% url 'dashboard:remover-livro' livro.id %}" class="btn btn-danger"><i class="bi bi-trash-fill"></i></a>
+        <a href="{% url 'dashboard:ler-livro' livro.id %}" class="btn btn-primary btn-detalhar"><i class="bi bi-eye-fill"></i></a>
+        <a href="{% url 'dashboard:editar-livro' livro.id %}" class="btn btn-secondary btn-editar"><i class="bi bi-pencil-fill"></i></a>
+        <a href="{% url 'dashboard:remover-livro' livro.id %}" class="btn btn-danger btn-remover"><i class="bi bi-trash-fill"></i></a>
       </td>  
     </tr>
   {% endfor %}

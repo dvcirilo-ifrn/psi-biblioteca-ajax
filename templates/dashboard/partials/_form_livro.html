@@ -1,7 +1,9 @@
 {% load crispy_forms_tags %}
-<form method="post" enctype="multipart/form-data">
+<form method="post" class="form-livro" enctype="multipart/form-data">
   {% csrf_token %}
   {{ form|crispy }}
+  {% comment %}
   <button type="submit" class="btn btn-primary">Salvar</button>
   <a href="{% url 'dashboard:livros' %}" class="btn btn-secondary">Cancelar</a>
+  {% endcomment %}
 </form>
