@@ -2,5 +2,5 @@ asgiref==3.8.1
 crispy-bootstrap5==2024.10
 Django==5.1.6
 django-crispy-forms==2.3
-pillow==11.1.0
+pillow==12.3.0
 sqlparse==0.5.3
