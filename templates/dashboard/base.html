@@ -3,11 +3,14 @@
 
 {% block title %}Início{% endblock %}
 
+{# no dashboard o header não é fixo, quem fica fixo é a sidebar #}
+{% block header-class %}{% endblock %}
+
 {% block content %}
-<div class="container-fluid h-100">
-  <div class="row">
-    <aside class="col col-md-2 bg-body-secondary position-sticky top-0">  <!-- sidebar -->
-      <ul class="nav nav-pills flex-column mb-auto">
+<div class="container-fluid flex-grow-1 d-flex flex-column">
+  <div class="row flex-grow-1">
+    <aside class="col col-md-2 bg-body-secondary">  <!-- sidebar -->
+      <ul class="nav nav-pills flex-column mb-auto sticky-top">
         <li>
           <a href="{% url 'dashboard:index' %}" class="nav-link{% if request.resolver_match.url_name == 'index' %} active{% else %} link-body-emphasis{% endif %}">
             <i class="bi bi-speedometer2 me-2"></i>
