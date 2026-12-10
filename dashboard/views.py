@@ -37,6 +37,21 @@ def listar_livros(request):
 
 @login_required
 @permission_required("biblioteca.add_livro", raise_exception=True)
+def ajax_tabela_livros(request):
+    # igual a listar_livros, mas retorna apenas o partial da tabela
+    ordenar = request.GET.get("ordenar")
+    if ordenar:
+        livros = Livro.objects.all().order_by(ordenar)
+    else:
+        livros = Livro.objects.all().order_by("id")
+
+    paginator = Paginator(livros, 10)
+    numero_da_pagina = request.GET.get('p')
+    livros_paginados = paginator.get_page(numero_da_pagina)
+    return render(request, "dashboard/partials/_tabela_livros.html", {"livros": livros_paginados})
+
+@login_required
+@permission_required("biblioteca.add_livro", raise_exception=True)
 def criar_livro(request):
     if request.method == "POST":
         form = LivroForm(request.POST, request.FILES)
@@ -46,9 +61,11 @@ def criar_livro(request):
             return JsonResponse({"mensagem": "Livro criado com sucesso!"}, status=201)
         else:
             messages.error(request, "Falha ao criar livro!")
+            status = 400 # Bad Request: o JS mostra o form com os erros
     else:
         form = LivroForm()
-    return render(request, "dashboard/partials/_form_livro.html", {"form": form})
+        status = 200
+    return render(request, "dashboard/partials/_form_livro.html", {"form": form}, status=status)
 
 @login_required
 @permission_required("biblioteca.view_livro", raise_exception=True)
@@ -67,10 +84,12 @@ def editar_livro(request, id):
             messages.success(request, "Livro atualizado!")
             return JsonResponse({"mensagem": "Livro atualizado com sucesso!"}, status=200)
         else:
-            messages.error(request, "Falha ao criar livro!")
+            messages.error(request, "Falha ao editar livro!")
+            status = 400 # Bad Request: o JS mostra o form com os erros
     else:
         form = LivroForm(instance=livro)
-    return render(request, "dashboard/partials/_form_livro.html", {"form": form})
+        status = 200
+    return render(request, "dashboard/partials/_form_livro.html", {"form": form}, status=status)
 
 @login_required
 @permission_required("biblioteca.delete_livro", raise_exception=True)
@@ -79,7 +98,7 @@ def remover_livro(request, id):
     if request.method == "POST":
         livro.delete()
         messages.success(request, "Livro removido com sucesso!")
-        return redirect("dashboard:livros")
+        return JsonResponse({"mensagem": "Livro removido com sucesso!"}, status=200)
     else:
         return render(request, "dashboard/partials/_remover_livro.html")
 

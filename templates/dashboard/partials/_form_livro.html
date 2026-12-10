@@ -1,9 +1,10 @@
 {% load crispy_forms_tags %}
-<form method="post" class="form-livro" enctype="multipart/form-data">
+{# request.path: o form envia para a mesma URL que o carregou (criar ou editar) #}
+<form method="post" action="{{ request.path }}" class="form-modal" enctype="multipart/form-data">
   {% csrf_token %}
   {{ form|crispy }}
-  {% comment %}
-  <button type="submit" class="btn btn-primary">Salvar</button>
-  <a href="{% url 'dashboard:livros' %}" class="btn btn-secondary">Cancelar</a>
-  {% endcomment %}
+  <div class="d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+  </div>
 </form>

@@ -6,6 +6,8 @@
 </div>
 {% endblock %}
 {% block dashboard-content %}
-{% include 'dashboard/partials/_tabela_livros.html' %}
+<div id="tabela-livros" data-url="{% url 'dashboard:ajax-tabela-livros' %}">
+  {% include 'dashboard/partials/_tabela_livros.html' %}
+</div>
 {% endblock %}
 

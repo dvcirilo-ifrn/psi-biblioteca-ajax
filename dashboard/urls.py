@@ -10,6 +10,7 @@ urlpatterns = [
     path("", views.index, name="index"),
     path("livros/", views.listar_livros, name="livros"),
     path("livros/criar/", views.criar_livro, name="criar-livro"),
+    path("livros/ajax-tabela/", views.ajax_tabela_livros, name="ajax-tabela-livros"),
     path("livros/<int:id>/", views.ler_livro, name="ler-livro"),
     path("livros/<int:id>/editar/", views.editar_livro, name="editar-livro"),
     path("livros/<int:id>/remover/", views.remover_livro, name="remover-livro"),

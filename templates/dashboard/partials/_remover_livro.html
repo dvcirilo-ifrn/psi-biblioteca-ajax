@@ -1,5 +1,8 @@
-<form method="post" class="form-remover">
+<p>Confirma a remoção do livro?</p>
+<form method="post" action="{{ request.path }}" class="form-modal">
   {% csrf_token %}
-  <a href="{% url 'dashboard:livros' %}" class="btn btn-secondary" role="button">Cancelar</a>
-  <button type="submit" class="btn btn-danger btn-confirmar">Remover</button>
+  <div class="d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+    <button type="submit" class="btn btn-danger">Remover</button>
+  </div>
 </form>
