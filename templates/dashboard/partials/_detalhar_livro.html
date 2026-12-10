@@ -1,6 +1,11 @@
+{% load static %}
 <div class="row">
   <div class="col">
+    {% if livro.capa %}
     <img src="{{ livro.capa.url }}" width=300 alt="capa">
+    {% else %}
+    <img src="{% static 'biblioteca/placeholder/capa.png' %}" width=300 alt="capa">
+    {% endif %}
   </div>
   <div class="col">
     <h3>{{livro.titulo}}</h3>
